@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cinecast"
+version = "0.1.0"
+description = "Reproducible Bayesian research on theatrical box office forecasting"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "duckdb>=1.2,<2",
+    "numpy>=2,<3",
+    "pandas>=2.2,<4",
+    "pandera[pandas]>=0.24,<1",
+    "pyarrow>=19",
+    "pydantic>=2.10,<3",
+    "scipy>=1.15,<2",
+]
+
+[project.optional-dependencies]
+modelling = [
+    "arviz>=0.21,<2",
+    "matplotlib>=3.10,<4",
+    "plotly>=6,<7",
+    "pymc>=5.25,<7",
+    "pymc-marketing>=0.15,<2",
+    "scikit-learn>=1.6,<2",
+    "statsmodels>=0.14.4,<1",
+]
+notebook = ["jupyterlab>=4.3,<5"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cinecast"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [".uv-cache", ".uv-python"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers --cov=cinecast --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["cinecast"]
+branch = true

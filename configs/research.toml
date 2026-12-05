@@ -1,0 +1,5 @@
+case_study = "Avengers: Doomsday"
+market = "IN"
+currency = "INR"
+gross_basis = "Theatrical box office gross"
+horizons_days = [1, 7, 14, 30, 60]
