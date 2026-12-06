@@ -1,0 +1,4 @@
+scenario,selected_week,admissions,fictional_ticket_sales
+synthetic_only,1,125,500
+synthetic_only,2,90,342
+synthetic_only,3,62,248

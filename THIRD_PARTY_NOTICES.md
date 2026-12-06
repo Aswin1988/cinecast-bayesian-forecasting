@@ -1,0 +1,7 @@
+# Third-party notices
+
+[MIT](LICENSE) covers the original CineCast software and associated original documentation. Third-party datasets, linked materials and dependencies retain their own terms. No historical observations or archive files are bundled with this repository.
+
+The Taiwan historical study used *National box office statistics* (dataset 94224), published by Taiwan's Ministry of Culture and produced by the Taiwan Film Institute / Taiwan Film and Audiovisual Institute (TFAI). The catalogue identifies Taiwan's Open Government Data License 1.0. TFAI also publishes separate terms for box-office data. Source snapshots, version or capture dates and checksums are recorded in the private local research manifests. Phate334 provided archived copies of official reports. The emmaliaocode archive was used to corroborate overlapping cumulative values. Their repository code was excluded from the study implementation. [Government dataset](https://data.gov.tw/en/datasets/94224) · [Data license](https://data.gov.tw/en/license) · [TFAI reuse terms](https://boxofficetw.tfai.org.tw/home/copyright) · [Phate334 archive](https://github.com/Phate334/box-office-tw) · [emmaliaocode archive](https://github.com/emmaliaocode/box-office-tw)
+
+The [India feasibility review](docs/DATA_FEASIBILITY_REPORT.md) cites provider materials and explains their respective permissions and restrictions. The included synthetic example contains invented values in fictional currency units and derives from no third-party dataset.
