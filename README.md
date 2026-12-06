@@ -1,6 +1,10 @@
-# CineCast Bayesian Forecasting
+# CineCast forecasting feasibility study
 
-CineCast is a research project for reproducible probabilistic forecasts of theatrical box office. The first case study is Avengers: Doomsday in India. M0 establishes the repository and validation tooling.
+CineCast studied whether theatrical box-office forecasts could be built and validated with rights-cleared historical data. The original India objective motivated a narrower Taiwan retrospective study of published weekly admissions and ticket sales. The two-day sprint is closed.
+
+The local Taiwan dataset has 34 releases and 408 published weekly observations. Pooled adaptive shrinkage showed promise on reused validation. Classical Bass diffusion and the Bayesian experiment failed their diagnostic gates. The seven-film test set remains locked, and operational forecasting is closed.
+
+Start with the [final research report](docs/FINAL_RESEARCH_REPORT.md) for the results and limitations. The repository preserves the implementations, tests and frozen protocols. Raw data, processed observations, model draws and generated forecast artifacts stay in ignored local directories. Reproducing the scientific outputs requires the preserved local archive snapshots.
 
 ## Local setup
 

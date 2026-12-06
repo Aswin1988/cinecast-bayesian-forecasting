@@ -38,3 +38,75 @@ In the [CSV](historical_coverage_matrix.csv), `verified_published` means a sourc
 | Modelling | NO-GO pending an accepted dataset and auditable temporal backtests |
 
 The [source registry](../configs/source_registry.yaml) records permission and coverage separately for each source. This review saved evidence links and coverage statuses only.
+
+## Taiwan M1.2 acquisition pilot
+
+**2026-12-06 decision.** GO on licensing for the five-film Taiwan pilot. **NO-GO on dataset acceptance.** The clean checkout started on `main` at M1.1 commit `704c64b`. The locked environment synced and both Ruff checks and all 17 pytest tests passed.
+
+The Ministry of Culture lists dataset 94224 as free under Taiwan’s Open Government Data License 1.0. The license permits retention, adaptation and redistribution with explicit attribution. Credit the Ministry of Culture and Taiwan Film and Audiovisual Institute (TFAI), the dataset name and version or snapshot date, and the license. TFAI also independently authorizes royalty-free reuse of its published box-office data and excludes poster and image rights. [Dataset 94224](https://data.gov.tw/en/datasets/94224) · [License and attribution exhibit](https://data.gov.tw/en/license) · [TFAI terms](https://boxofficetw.tfai.org.tw/home/copyright)
+
+Use the public per-film search and select the all-week CSV or JSON export. TFAI also provides a distinct weekend export and an archive of weekly announcements. The catalogue-linked `since2016` JSON exposes a single response-wide date range and film rows without individual week keys, so it cannot supply the weekly panel as returned. The English catalogue describes date inputs and a 90-day limit, but its current resource link resolves to that aggregate response. [Per-film export](https://boxofficetw.tfai.org.tw/search/0) · [Weekly announcement archive](https://www.tfai.org.tw/boxOffice/weekly) · [Aggregate JSON](https://boxofficetw.tfai.org.tw/OpenData/statistic/since2016)
+
+**Actual intake: 0 weekly rows, 0 of 5 films.** The local Windows connection to the TFAI export host failed on TCP 443. The Chrome attempt could not complete after browser control was interrupted and the window became unavailable. No raw export was saved. Release dates, amounts, admissions, cumulative totals, observation periods, missing weeks and duplicate counts remain unverified. The configured raw destination `data/raw/taiwan_m12/` is covered by Git ignore. Live GitHub visibility could not be verified because the CLI request was blocked by local socket permissions.
+
+For a retry, use five historical Hollywood releases, each keyed by its official per-film ID and matched to its local title and Taiwan release date. Bound the audit to eight Monday–Sunday periods starting with the release calendar week in Asia/Taipei. Preserve original exports with source URL, retrieval time, SHA-256, attribution and version. Store reported Taiwan ticket-sales amounts and admissions as published, verify the currency and document any unknown tax or gross basis. Check duplicate release/week keys, skipped periods, amounts and ticket counts, and reconcile successive cumulative changes to reported weekly values across contiguous periods. Mark gaps as unknown and preserve discrepancies.
+
+TFAI says cinemas submit prior-week sales after the week closes and publication follows consolidation and correction. Its FAQ describes a seven-day eligibility rule, while the Chinese catalogue also describes inclusion of some under-seven-day films in its newer aggregate. Verify actual behavior for each export. A release calendar week can be partial and cannot establish opening day, opening weekend or the first seven days after release. Keep historical availability unknown without dated publication evidence for the exact version. Exclude retrospectively retrieved values from historical forecast features until availability is demonstrated. [TFAI FAQ](https://boxofficetw.tfai.org.tw/home/qanda) · [Chinese catalogue](https://data.gov.tw/dataset/94224)
+
+The 50-film feasibility assessment is pending a passing pilot. Wider acquisition and modelling remain **NO-GO**.
+
+### Five-film retry with 12 reporting periods
+
+The target was 12 consecutive Monday–Sunday periods in Asia/Taipei for each original Taiwan theatrical release, starting with the release calendar week. The start dates below identify the candidate archive weeks used to probe access. They still require confirmation against the release dates in source data.
+
+| Film | Candidate first week starts | Verified rows / target |
+|---|---|---:|
+| Spider-Man: No Way Home (2021) | 2021-12-13 | 0 / 12 |
+| Top Gun: Maverick (2022) | 2022-05-23 | 0 / 12 |
+| Avatar: The Way of Water (2022) | 2022-12-12 | 0 / 12 |
+| Oppenheimer (2023) | 2023-07-17 | 0 / 12 |
+| Deadpool & Wolverine (2024) | 2024-07-22 | 0 / 12 |
+
+The Ministry documentation returned HTTP 500 on retry. TFAI returned HTTP 403 for the archive and per-film pages and for a direct historical download linked from each candidate opening-week archive entry. The since2016 aggregate was excluded. Response bodies, available HTTP headers, URLs, local capture times and SHA-256 hashes are in the Git-ignored directory `data/raw/taiwan_m12/`. [API documentation](https://opendata.culture.tw/openData/openApi/movie20200601) · [TFAI weekly archive](https://www.tfai.org.tw/boxOffice/weekly)
+
+**Acceptance decision: NO-GO.** All 60 target observations are unverified. Archive labels identify the five probe periods, but response boundaries, film identity, cumulative ticket and amount reconciliation, and source-level missing weeks could not be established from the returned bodies. Unavailable weeks remain unknown.
+
+## Final Taiwan archive audit
+
+**Decision.** GO for a five-film Taiwan pilot using published weekly ticket sales and admissions. The pilot published-week sample passed. Keep the opening-week, wider acquisition, dataset acceptance and modelling gates closed.
+
+| Archive | Actual download and range | Usable records |
+|---|---|---:|
+| Phate334 | Git inventory lists 98 government CSVs (2018-07-30 to 2020-06-07), 142 TFI XLSX and 141 PDF files (2017-10-02 to 2020-06-07), and derived JSON. Retrieved all 98 CSVs and 44 XLSX files without a same-name CSV, with each body matching its Git blob. The accepted date keys cover 140 consecutive Monday–Sunday periods from 2017-10-02 to 2020-06-07. | 13,066 weekly rows, including 9,164 from 97 CSV periods |
+| emmaliaocode | Downloaded the cleaned CSV and count file. The CSV has 21,281 rows across 222 Monday start dates from 2018-07-30 to 2022-12-19. It contains cumulative ticket sales and admissions and release dates. Weekly sales and admissions are absent as reported fields, and period ends are absent. The raw start-date sequence has eight missing Mondays. | 21,217 complete parseable rows across 221 start dates |
+| NCHC / SCIDM | The public catalogue API returned metadata with an empty resources array. Its notes describe the original provider's CSV start on 2018-07-30 and JSON start on 2020-03-01. | 0 downloadable records |
+
+Sources and inventory evidence. [Phate334 archive](https://github.com/Phate334/box-office-tw) · [emmaliaocode archive](https://github.com/emmaliaocode/box-office-tw) · [NCHC catalogue API](https://scidm.nchc.org.tw/api/3/action/package_show?id=best_wish94224)
+
+Phate334's source indexes map the files to Ministry of Culture and Taiwan Film Institute URLs. The Ministry catalogue names TFAI as producer and explicitly lists Open Government Data License 1.0. The license permits retention, adaptation and redistribution with attribution. TFAI separately authorizes reuse of published box-office data. NCHC repeats the government license in its metadata. Neither repository inventory contains a code license. The pilot uses the government's data permissions and original CSV copies. The derived CSV was used as corroborating evidence. Archive hashes confirm the GitHub bytes. Origin-server byte equality remains unverified. [Dataset 94224](https://data.gov.tw/en/datasets/94224) · [Government license](https://data.gov.tw/en/license) · [TFAI reuse terms](https://boxofficetw.tfai.org.tw/home/copyright) · [CSV source index](https://github.com/Phate334/box-office-tw/blob/master/docs/source/opendata/index.json) · [TFI source index](https://github.com/Phate334/box-office-tw/blob/master/docs/source/tfi/index.json)
+
+Counts use normalized local title and Taiwan release date as a release key. Separate runs can count separately. Unparseable rows and ambiguous duplicate release-period keys were omitted. Counts represent observed coverage and may be conservative. The two archives overlap and should be counted separately.
+
+| Data reviewed | Distinct release keys | ≥8 weeks | ≥9 | ≥10 | ≥11 | ≥12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Phate334 CSV + older XLSX | 2,121 | 326 | 226 | 162 | 116 | 98 |
+| Phate334 CSV only | 1,531 | 225 | 150 | 111 | 84 | 73 |
+| emmaliaocode cumulative rows | 3,226 | 533 | 390 | 300 | 232 | 190 |
+
+Among releases consistently marked US, 172 Phate334 releases had ≥8 weeks and 53 had ≥12. The corresponding emmaliaocode counts were 219 and 84. Across the archives, all 9,112 comparable cumulative pairs matched. The broader Phate334 panel reconciled both measures on 8,944 of 9,652 adjacent pairs. Two malformed archive filenames were excluded, and valid files covered their intended weeks. The cumulative-only archive contains six ambiguous release-period keys and nine Mondays without a usable row. These issues preclude automatic promotion to a modelling dataset.
+
+### Accepted five-film sample
+
+Selected the five highest first-published cumulative sales values among 11 US-tagged releases whose first observed period began within two weeks of the Taiwan release calendar week. Each required 12 uninterrupted Ministry CSV periods and full adjacent reconciliation. The sales ranking favors high-grossing films and limits representativeness. Identity uses the original Chinese title and Taiwan release date.
+
+| Film | Taiwan release | Published reporting window (inclusive) | Rows |
+|---|---|---|---:|
+| Avengers: Endgame | 2019-04-24 | 2019-04-29 to 2019-07-21 | 12 |
+| Alita: Battle Angel | 2019-02-05 | 2019-02-11 to 2019-05-05 | 12 |
+| Ralph Breaks the Internet | 2018-11-29 | 2018-12-03 to 2019-02-24 | 12 |
+| The Nun | 2018-09-06 | 2018-09-10 to 2018-12-02 | 12 |
+| Midway | 2019-11-08 | 2019-11-11 to 2020-02-02 | 12 |
+
+The 60 sample period keys are unique, all period boundaries are Monday–Sunday from the indexed report ranges, and 55/55 adjacent changes matched the reported sales and admissions. The 60 cumulative pairs also matched the cleaned mirror. The Ministry CSVs have no row-level period date. The period start was corroborated against the cleaned mirror. The amounts are reported Taiwan ticket sales. Tax treatment was not established. Each sample starts in the week after release, with an existing cumulative balance. No missing opening week was imputed. Historical feature availability and publication-version histories remain unverified.
+
+Raw files, retrieval scripts, provenance and generated results stay under Git-ignored `data/raw/taiwan_m12_archives/`. The weekly manifest records mirror and original URLs, HTTP status and headers, retrieval time, Git blob and SHA-256. The sample CSV links every observation to those source bytes.
